@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+httpx
+python-dotenv
+python-multipart
+pytest
+pytest-asyncio

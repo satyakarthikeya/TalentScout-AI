@@ -1,0 +1,24 @@
+services:
+  talentscout:
+    build: .
+    container_name: talentscout-ai
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      # Mount the project root .env into the container (preferred)
+      - ./.env:/app/.env:ro
+      # Also mount it into backend path for backwards compatibility
+      - ./.env:/app/backend/.env:ro
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-gpt-oss-120b}
+      - DEBUG=${DEBUG:-False}
+      - DATA_DIR=/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

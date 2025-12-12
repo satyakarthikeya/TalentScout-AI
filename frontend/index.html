@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentScout AI - Hiring Assistant</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- Markdown Support -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="container">
+            <div class="header">
+                <div class="header-left">
+                    <div class="header-logo">🎯</div>
+                    <div class="header-title">
+                        <h1>TalentScout</h1>
+                        <p>AI-Powered Initial Screening</p>
+                    </div>
+                </div>
+                <div class="header-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="chat-section">
+                    <div class="chat-container">
+                        <div id="messages" class="messages"></div>
+                    </div>
+                    
+                    <div class="input-container">
+                        <div class="input-wrapper">
+                            <textarea id="userInput" placeholder="Type your message..." rows="1"></textarea>
+                            <button id="sendBtn">
+                                <span class="send-icon">➤</span>
+                                <span>Send</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar">
+                    <div class="profile-section">
+                        <h3>📋 Your Profile</h3>
+                        <div id="profile" class="profile-info">
+                            <div class="profile-item" data-field="name">
+                                <div class="profile-item-content">
+                                    <span class="label">Name</span>
+                                    <span id="profile-name" class="value empty">Waiting...</span>
+                                </div>
+                                <span id="status-name" class="status-icon pending">○</span>
+                            </div>
+                            <div class="profile-item" data-field="email">
+                                <div class="profile-item-content">
+                                    <span class="label">Email</span>
+                                    <span id="profile-email" class="value empty">Waiting...</span>
+                                </div>
+                                <span id="status-email" class="status-icon pending">○</span>
+                            </div>
+                            <div class="profile-item" data-field="phone">
+                                <div class="profile-item-content">
+                                    <span class="label">Phone</span>
+                                    <span id="profile-phone" class="value empty">Waiting...</span>
+                                </div>
+                                <span id="status-phone" class="status-icon pending">○</span>
+                            </div>
+                            <div class="profile-item" data-field="experience">
+                                <div class="profile-item-content">
+                                    <span class="label">Experience</span>
+                                    <span id="profile-experience" class="value empty">Waiting...</span>
+                                </div>
+                                <span id="status-experience" class="status-icon pending">○</span>
+                            </div>
+                            <div class="profile-item" data-field="position">
+                                <div class="profile-item-content">
+                                    <span class="label">Position</span>
+                                    <span id="profile-position" class="value empty">Waiting...</span>
+                                </div>
+                                <span id="status-position" class="status-icon pending">○</span>
+                            </div>
+                            <div class="profile-item" data-field="location">
+                                <div class="profile-item-content">
+                                    <span class="label">Location</span>
+                                    <span id="profile-location" class="value empty">Waiting...</span>
+                                </div>
+                                <span id="status-location" class="status-icon pending">○</span>
+                            </div>
+                            <div class="profile-item" data-field="tech">
+                                <div class="profile-item-content">
+                                    <span class="label">Tech Stack</span>
+                                    <span id="profile-tech" class="value empty">Waiting...</span>
+                                </div>
+                                <span id="status-tech" class="status-icon pending">○</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <h3>📊 Interview Progress</h3>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <p id="progress-text" class="progress-text">0% complete</p>
+                        <p id="stage-text" class="stage-text">👋 Welcome</p>
+                    </div>
+                    
+                    <div class="actions">
+                        <button id="closeBtn" class="close-btn">End Session</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
